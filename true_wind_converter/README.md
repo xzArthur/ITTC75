@@ -1,7 +1,5 @@
 # true_wind_converter（视风 → 真风换算）
 
-[返回 ITTC75 仓库首页](../README.md)
-
 `true_wind_converter.py` 依据 **ITTC 7.5-04-01-02 (2024) Appendix A**，将视风（AWS/AWA）结合航迹向 COG、船首向 Heading、对地航速 SOG、风速仪高度与横倾角，换算为：
 
 - `TWS`：10 m 参考高度真风速
