@@ -2,24 +2,25 @@
 
 ITTC 7.5-04-01-02 相关计算程序集合。
 
-本仓库用于集中管理船舶节能/风帆节能评估中用到的各类计算程序、示例数据与文档。当前已包含一个计算程序：`true_wind_converter.py`（视风换算真风）。后续会继续加入其他计算方式的程序，因此仓库按“ITTC75”作为总项目名进行组织。
+本仓库用于集中管理船舶节能/风帆节能评估中用到的各类计算程序、示例数据与文档。当前已包含一个计算程序，位于 `true_wind_converter/` 目录（视风换算真风）。后续会继续加入其他计算方式的程序，因此仓库按“ITTC75”作为总项目名进行组织。
 
 ## 项目结构
 
 ```text
 ITTC75/
-├── README.md                        # 本说明文件
-├── true_wind_converter.py            # 当前程序：视风 -> 真风换算
-├── input_template.xlsx               # 输入数据模板
-├── AVDR_result_wind_direction.png    # 示例来风方向图
-└── ...                               # 后续新增的计算程序与数据
+├── README.md                              # 本说明文件
+├── true_wind_converter/                   # 真风换算程序目录
+│   ├── true_wind_converter.py              # 主程序
+│   ├── input_template.xlsx                 # 输入数据模板
+│   └── AVDR_result_wind_direction.png      # 示例来风方向图
+└── ...                                     # 后续新增的计算程序目录
 ```
 
 > 说明：GitHub 仓库名为 `ITTC75`，本地工作目录名可以不同。
 
 ## 当前程序：真风换算
 
-`true_wind_converter.py` 依据 ITTC 7.5-04-01-02 (2024) Appendix A，将视风（AWS/AWA）结合航迹向 COG、船首向 Heading、对地航速 SOG、风速仪高度与横倾角，换算为：
+`true_wind_converter/true_wind_converter.py` 依据 ITTC 7.5-04-01-02 (2024) Appendix A，将视风（AWS/AWA）结合航迹向 COG、船首向 Heading、对地航速 SOG、风速仪高度与横倾角，换算为：
 
 - `TWS`：10 m 参考高度真风速
 - `TWA`：相对航迹向的真风舷角
@@ -53,6 +54,8 @@ TWD      = normalize360(COG + TWA)
 ### 使用方法
 
 ```powershell
+cd true_wind_converter
+
 # 运行内置自测试
 python true_wind_converter.py --test
 

@@ -1263,7 +1263,7 @@ def self_test():
             ('TWD', TWD, tc['exp']['TWD'], _angle_close),
         ]
         ok = all(fn(actual, expected) for _, actual, expected, fn in checks)
-        print(f"\n  [{'[OK]' if ok else '[ERR]'}] {tc['name']}")
+        print(f"\n  [{'OK' if ok else 'ERR'}] {tc['name']}")
         print(f"      输入: AWS={tc['in']['aws']} m/s, AWA={tc['in']['awa']}°, "
               f"COG={tc['in']['cog']}°, Hdg={tc['in']['heading']}°, "
               f"SOG={tc['in']['sog']} m/s, z_a={tc['in']['z_a']} m")
@@ -1295,7 +1295,7 @@ def self_test():
          vector_mean([5.0, 5.0], [0.0, 180.0])[1] is None),
     ]
     for desc, ok in extra_checks:
-        print(f"\n  [{'[OK]' if ok else '[ERR]'}] {desc}")
+        print(f"\n  [{'OK' if ok else 'ERR'}] {desc}")
         if not ok:
             all_pass = False
 
