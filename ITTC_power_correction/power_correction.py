@@ -49,11 +49,18 @@ power_correction.py — 直接功率法（Direct Power Method）功率修正
 """
 
 import math
+import sys
 import argparse
 from pathlib import Path
 from typing import List, Dict, Tuple, Optional, Any
 
 import numpy as np
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 # ============================================================
 # 常量
